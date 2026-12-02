@@ -1044,36 +1044,6 @@
     }
   }
 
-  async function loadHubAsked() {
-    const asked = document.getElementById('askedList');
-    if (!asked) return;
-    try {
-      const data = await api('/api/suggestions/answered');
-      const items = data.items || [];
-      if (!items.length) {
-        asked.innerHTML = '<p class="home-album-empty">When the board answers a suggested idea, it will appear here.</p>';
-        return;
-      }
-      asked.innerHTML = `<div class="asked-grid">${items.map((item) => {
-        let listened = `<p class="asked-a">${esc(item.answer)}</p>`;
-        if (item.eventId) {
-          listened = `<p class="asked-a">Resolved as event: <a href="#event-${esc(item.eventId)}">${esc(item.eventTitle || 'View event')}</a></p>`;
-        } else if (item.initiativeId) {
-          listened = `<p class="asked-a">Answered with initiative: <a href="#initiative-${esc(item.initiativeId)}">${esc(item.initiativeTitle || 'View initiative')}</a></p>`;
-        }
-        return `<article class="asked-card">
-          <span class="eyebrow">${item.eventId ? 'Resolved' : 'You asked'}</span>
-          <h3>${esc(item.name)}</h3>
-          <p class="asked-q">${esc(item.description)}</p>
-          <span class="eyebrow">We listened</span>
-          ${listened}
-        </article>`;
-      }).join('')}</div>`;
-    } catch (_) {
-      asked.innerHTML = '<p class="home-album-empty">Answers could not load right now.</p>';
-    }
-  }
-
   function setHubView(view, options = {}) {
     if (!document.getElementById('eventsHubFilters')) return;
     if (!HUB_VIEWS.has(view)) view = 'all';
@@ -1173,7 +1143,6 @@
     });
     wireInitiativeReview();
     loadHubInitiatives();
-    loadHubAsked();
   }
 
   function focusEventFromHash() {

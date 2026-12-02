@@ -78,7 +78,6 @@ def _poll_members(poll):
             "Zakaria Samatar",
             "Suhaib Mohamed",
             "Zakaria Hussein",
-            "Jama Ahmed",
             "Asma Yusuf",
             "Nurah Muhammad",
             "Kamila Deef",

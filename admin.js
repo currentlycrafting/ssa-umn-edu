@@ -10,8 +10,7 @@
   let password = sessionStorage.getItem('ssaAdminPassword') || '';
   let section = 'overview';
   let activeShootId = null;
-  let data = { admin: {}, events: [], gallery: [], editions: [], timeline: [], bulletin: [], photoshoots: [], applications: [], initiatives: [] };
-  let activeApplicationId = null;
+  let data = { admin: {}, events: [], gallery: [], editions: [], timeline: [], bulletin: [], photoshoots: [], initiatives: [] };
   let initiativeDraft = { collaborators: [], photos: [], suggestionId: null, suggestionTitle: '', suggestionDescription: '' };
 
   function esc(value) {
@@ -91,7 +90,6 @@
     if (timelineResult.status === 'fulfilled') data.timeline = timelineResult.value.events || [];
     if (bulletinResult.status === 'fulfilled') data.bulletin = bulletinResult.value.posts || [];
     if (initiativesResult.status === 'fulfilled') data.initiatives = initiativesResult.value.initiatives || [];
-    data.applications = data.admin.applications || [];
     render();
   }
 
@@ -113,13 +111,11 @@
         ${stat('Published events', data.events.filter((event) => event.published && event.eventKind !== 'form').length, 'Public calendar')}
         ${stat('Open forms', data.events.filter((event) => event.published && event.eventKind === 'form').length, 'Featured or listed forms')}
         ${stat('Initiatives', data.initiatives.filter((item) => item.published).length, 'Published projects')}
-        ${stat('Intern apps', (admin.applications || []).length, 'Internship applications')}
         ${stat('Gallery photos', data.gallery.length, 'Community album')}
         ${stat('Messages', inboxCount() + (admin.rsvp || []).length, 'Inbox, ideas, and RSVPs')}
       </div>
       <div class="admin-quick-grid">
         <button data-go="events"><strong>Event / form / initiative</strong><span>Add a calendar event, open form, or initiative.</span></button>
-        <button data-go="applications"><strong>Applications</strong><span>Review internship applications.</span></button>
         <button data-go="gallery"><strong>Gallery</strong><span>Add or remove community photos.</span></button>
         <button data-go="timeline"><strong>Timeline</strong><span>Add moments with photos and @mentions.</span></button>
         <button data-go="messages"><strong>Message</strong><span>Review community inbox and RSVPs.</span></button>
@@ -1576,60 +1572,11 @@
     bindInitiativeForm();
   }
 
-  function renderApplications() {
-    const apps = data.applications || data.admin.applications || [];
-    const byArea = {};
-    apps.forEach((app) => {
-      const key = app.preferredArea || 'Other';
-      byArea[key] = (byArea[key] || 0) + 1;
-    });
-    const active = apps.find((app) => String(app.id) === String(activeApplicationId));
-    const detail = active ? `
-      <article class="admin-app-detail">
-        <div class="admin-editor-head">
-          <div>
-            <span class="eyebrow">${esc(active.preferredArea || 'Application')}</span>
-            <h3>${esc(active.name)}</h3>
-            <p>${esc(active.email)} · ${esc(active.year)} · ${esc(fmt(active.created_at))}</p>
-          </div>
-          <button class="button button-line" type="button" data-close-app>Close</button>
-        </div>
-        <div class="admin-app-answers">
-          <div><strong>Preferred area</strong><p>${esc(active.preferredArea)}</p></div>
-          <div><strong>Stay on board after internship?</strong><p>${esc(active.stayOn)}</p></div>
-          <div><strong>Why these positions?</strong><p>${esc(active.interestWhy)}</p></div>
-          <div><strong>How would you contribute?</strong><p>${esc(active.contribution)}</p></div>
-          <div><strong>Goals &amp; skills</strong><p>${esc(active.goals)}</p></div>
-          ${active.questions ? `<div><strong>Questions for the board</strong><p>${esc(active.questions)}</p></div>` : ''}
-        </div>
-      </article>` : '';
-    content.innerHTML = `
-      <div class="admin-stat-grid">
-        ${stat('Total applications', apps.length, 'All submissions')}
-        ${Object.entries(byArea).map(([area, count]) => stat(area, count, 'Preferred area')).join('') || stat('By area', 0, 'No applications yet')}
-      </div>
-      ${detail}
-      <div class="admin-list-head"><h3>Applications</h3><span>${apps.length}</span></div>
-      <div class="admin-event-list">${apps.map((app) => `
-        <article class="admin-event-item admin-event-item-clean ${String(app.id) === String(activeApplicationId) ? 'is-active' : ''}">
-          <div>
-            <span class="eyebrow">${esc(app.preferredArea || 'Application')}</span>
-            <h3>${esc(app.name)}</h3>
-            <p>${esc(app.email)} · ${esc(app.year)} · ${esc(fmt(app.created_at))}</p>
-          </div>
-          <div class="admin-item-actions">
-            <button class="button button-line" data-open-app="${app.id}">View</button>
-          </div>
-        </article>`).join('') || '<p class="admin-empty">No internship applications yet.</p>'}
-      </div>`;
-  }
-
   function render() {
     const labels = {
       overview: 'Overview',
       events: 'Events',
       initiatives: 'Events',
-      applications: 'Applications',
       gallery: 'Gallery',
       photoshoots: 'Photoshoots',
       timeline: 'Timeline',
@@ -1644,7 +1591,6 @@
     });
     if (section === 'overview') renderOverview();
     else if (section === 'events') renderEvents();
-    else if (section === 'applications') renderApplications();
     else if (section === 'gallery') renderGallery();
     else if (section === 'photoshoots') renderPhotoshoots();
     else if (section === 'timeline') renderTimeline();
@@ -1675,19 +1621,6 @@
   content.addEventListener('click', async (event) => {
     const go = event.target.closest('[data-go]');
     if (go) { section = go.dataset.go; render(); return; }
-    const openApp = event.target.closest('[data-open-app]');
-    if (openApp) {
-      activeApplicationId = openApp.dataset.openApp;
-      section = 'applications';
-      render();
-      return;
-    }
-    if (event.target.closest('[data-close-app]')) {
-      activeApplicationId = null;
-      section = 'applications';
-      render();
-      return;
-    }
     const edit = event.target.closest('[data-edit-event]');
     if (edit) { renderEvents(edit.dataset.editEvent); return; }
     if (event.target.closest('[data-new-event]')) {

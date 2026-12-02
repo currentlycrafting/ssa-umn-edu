@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="index.css?v=56" />
-  <link rel="stylesheet" href="site-pages.css?v=56" />
+  <link rel="stylesheet" href="site-pages.css?v=57" />
   <script src="api.js"></script>
   <script>
     (function(){var t=localStorage.getItem('ssaTheme');document.documentElement.setAttribute('data-theme',(t==='dark'||t==='cultural')?t:'light');})();
@@ -63,11 +63,6 @@
         </div>
         <h1><span class="word">Somali</span> <span class="blue-word">Student</span> <span class="scribble">Association<svg class="underline" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 16 Q60 4 120 14 T240 12 Q280 10 296 16" /></svg></span></h1>
         <p>Culture, community, and leadership for Somali students at the University of Minnesota.</p>
-        <p class="hero-listen">Ready to join the board? Apply for the SSA Internship.</p>
-        <div class="hero-actions hero-actions-song">
-          <button class="button button-dark handdrawn hero-song-btn" type="button" data-open-intern-apply>Apply for Internship</button>
-        </div>
-        <p class="hero-song-note">Deadline November 27th at 11:59 PM.</p>
         <div class="hero-meter year-montage" aria-label="SSA since 1998">
           <span class="ym-label">Serving Somali students</span>
           <div class="ym-year" id="ymYear">1998</div>
@@ -115,7 +110,6 @@
 
       <nav class="home-upcoming-actions" aria-label="Explore SSA">
         <a class="button button-dark handdrawn" href="/events">Events</a>
-        <button class="button button-dark handdrawn" type="button" data-open-intern-apply>Internship</button>
         <a class="button button-dark handdrawn" href="/suggest">Suggest an idea</a>
         <a class="button button-dark handdrawn" href="/gallery">Photo Album</a>
         <a class="button button-dark handdrawn" href="/timeline">Timeline</a>
@@ -123,18 +117,6 @@
         <a class="button button-line handdrawn" href="/events?view=initiatives">Initiatives</a>
         <button class="button button-line handdrawn" type="button" data-open-outreach>Other ways to reach us</button>
       </nav>
-    </section>
-
-    <section class="section" id="intern-promo">
-      <aside class="ssa-promo-strip" data-reveal>
-        <span class="eyebrow">Applications open</span>
-        <h2>Join the SSA Internship</h2>
-        <p>Deadline November 27th at 11:59 PM — <strong data-app-count="total">—</strong> people have applied.</p>
-        <div class="ssa-promo-actions">
-          <button class="button button-dark handdrawn" type="button" data-open-intern-apply>Apply now</button>
-          <a class="button button-line handdrawn" href="/events">See what&apos;s happening</a>
-        </div>
-      </aside>
     </section>
 
     <section class="section home-explore" id="explore">
@@ -161,7 +143,6 @@
             <article class="board-card home-board-card" data-member-name="Zakaria Samatar"><span class="board-role">Vice President</span><h3>Zakaria Samatar</h3></article>
             <article class="board-card home-board-card" data-member-name="Suhaib Mohamed"><span class="board-role">Finance &amp; Grants</span><h3>Suhaib Mohamed</h3></article>
             <article class="board-card home-board-card" data-member-name="Zakaria Hussein"><span class="board-role">Finance &amp; Grants</span><h3>Zakaria Hussein</h3></article>
-            <article class="board-card home-board-card" data-member-name="Jama Ahmed"><span class="board-role">Social Media &amp; Marketing</span><h3>Jama Ahmed</h3></article>
             <article class="board-card home-board-card" data-member-name="Asma Yusuf"><span class="board-role">Social Media &amp; Marketing</span><h3>Asma Yusuf</h3></article>
             <article class="board-card home-board-card" data-member-name="Nurah Muhammad"><span class="board-role">Event Planning &amp; Logistics</span><h3>Nurah Muhammad</h3></article>
             <article class="board-card home-board-card" data-member-name="Kamila Deef"><span class="board-role">Event Planning &amp; Logistics</span><h3>Kamila Deef</h3></article>
@@ -322,100 +303,14 @@
     </div>
   </div>
 
-  <div class="modal-backdrop" id="internApplyModal" aria-hidden="true">
-    <div class="intern-apply-sheet modal-sheet modal-card" role="dialog" aria-modal="true" aria-labelledby="internApplyTitle">
-      <button class="modal-exit" type="button" id="internApplyClose" aria-label="Close"><svg viewBox="0 0 44 44" aria-hidden="true"><path class="modal-exit-path" d="M22 6 C33 5 38 15 38 22 C38 33 29 38 22 38 C11 38 6 29 6 22 C6 11 14 6 22 6 Z"/><path class="modal-exit-x" d="M16.5 16.5 L27.5 27.5 M27.5 16.5 L16.5 27.5"/></svg></button>
-      <span class="eyebrow">Application · <span id="internStepLabel">1 / 4</span></span>
-      <h2 id="internApplyTitle">Apply for the internship</h2>
-      <div class="intern-step-dots" aria-hidden="true">
-        <span class="is-active" data-dot="1"></span><span data-dot="2"></span><span data-dot="3"></span><span data-dot="4"></span>
-      </div>
-      <form id="internForm" class="intern-apply-form" novalidate>
-        <section class="intern-step is-active" data-step="1">
-          <label><span>UMN email</span><input type="email" name="email" placeholder="x500@umn.edu" required autocomplete="email" /></label>
-          <label><span>Full name</span><input type="text" name="name" placeholder="First and last" maxlength="120" required autocomplete="name" /></label>
-          <fieldset class="intern-check-set">
-            <legend>Year in school <small>Pick exactly one</small></legend>
-            <div class="intern-year-grid">
-              <label class="intern-year-card"><input type="checkbox" name="year" value="Freshman" /><span class="intern-year-num">01</span><span class="intern-year-label">Freshman</span></label>
-              <label class="intern-year-card"><input type="checkbox" name="year" value="Sophomore" /><span class="intern-year-num">02</span><span class="intern-year-label">Sophomore</span></label>
-              <label class="intern-year-card"><input type="checkbox" name="year" value="Junior" /><span class="intern-year-num">03</span><span class="intern-year-label">Junior</span></label>
-              <label class="intern-year-card"><input type="checkbox" name="year" value="Senior" /><span class="intern-year-num">04</span><span class="intern-year-label">Senior</span></label>
-            </div>
-          </fieldset>
-        </section>
-        <section class="intern-step" data-step="2" hidden>
-          <fieldset class="intern-check-set">
-            <legend>Most excited rotational areas <small>Pick exactly two</small></legend>
-            <div class="intern-check-grid intern-check-grid-roles">
-              <label class="intern-check"><input type="checkbox" name="preferredArea" value="Executive" /><span>Executive</span></label>
-              <label class="intern-check"><input type="checkbox" name="preferredArea" value="Finance &amp; Grants" /><span>Finance &amp; Grants</span></label>
-              <label class="intern-check"><input type="checkbox" name="preferredArea" value="Social Media &amp; Marketing" /><span>Social Media &amp; Marketing</span></label>
-              <label class="intern-check"><input type="checkbox" name="preferredArea" value="Event Planning &amp; Logistics" /><span>Event Planning &amp; Logistics</span></label>
-              <label class="intern-check"><input type="checkbox" name="preferredArea" value="Community Outreach" /><span>Community Outreach</span></label>
-            </div>
-          </fieldset>
-          <label><span>Why these positions? (first + second choice)</span>
-            <textarea name="interestWhy" rows="5" maxlength="2000" required placeholder="Tell us about your first and second choice…"></textarea>
-          </label>
-        </section>
-        <section class="intern-step" data-step="3" hidden>
-          <label><span>How will you actively contribute beyond meetings and events?</span>
-            <textarea name="contribution" rows="5" maxlength="2000" required placeholder="On and off campus…"></textarea>
-          </label>
-          <label><span>Goals, ideas, and skills you hope to gain</span>
-            <textarea name="goals" rows="5" maxlength="2000" required placeholder="What do you want to learn and contribute?"></textarea>
-          </label>
-        </section>
-        <section class="intern-step" data-step="4" hidden>
-          <fieldset class="intern-check-set">
-            <legend>Planning to stay on the board after the internship? <small>Pick exactly one</small></legend>
-            <div class="intern-check-grid">
-              <label class="intern-check"><input type="checkbox" name="stayOn" value="Yes" /><span>Yes</span></label>
-              <label class="intern-check"><input type="checkbox" name="stayOn" value="No" /><span>No</span></label>
-            </div>
-          </fieldset>
-          <label><span>Questions for us? <em>(Optional)</em></span>
-            <textarea name="questions" rows="4" maxlength="1200" placeholder="Ask anything about the board or role…"></textarea>
-          </label>
-          <p class="intern-step-note"><strong data-app-count="total">—</strong> people have already applied. Deadline Nov 27 · 11:59 PM.</p>
-        </section>
-        <div class="intern-apply-nav">
-          <button class="button button-line intern-arrow" type="button" id="internPrev" hidden aria-label="Previous step">←</button>
-          <button class="button button-dark intern-arrow" type="button" id="internNext" aria-label="Next step">→</button>
-          <button class="button button-dark" type="submit" id="internSubmit" hidden>Submit application</button>
-        </div>
-        <output id="internOut" aria-live="polite"></output>
-      </form>
-    </div>
-  </div>
-
   <script src="motion.js"></script>
   <script src="nav.js?v=26"></script>
   <script src="micro.js?v=2"></script>
-  <script src="/events-render.js?v=35"></script>
+  <script src="/events-render.js?v=36"></script>
   <script src="/rsvp.js?v=7"></script>
   <script src="index.js?v=24"></script>
-  <script src="/interns.js?v=8"></script>
   <script src="/outreach.js?v=4"></script>
   <script src="/whats-new.js?v=8"></script>
-  <script>
-    (function () {
-      const api = window.ssaFetch?.json;
-      if (!api) return;
-      async function loadAppCounts() {
-        try {
-          const data = await api('/api/applications/summary');
-          const total = Number(data.total) || 0;
-          document.querySelectorAll('[data-app-count="total"]').forEach((el) => {
-            el.textContent = String(total);
-          });
-        } catch (_) {}
-      }
-      loadAppCounts();
-      setInterval(loadAppCounts, 60000);
-    })();
-  </script>
   <script src="https://storage.ko-fi.com/cdn/scripts/overlay-widget.js"></script>
   <script>
     if (window.kofiWidgetOverlay) {

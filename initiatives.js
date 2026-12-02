@@ -1,7 +1,6 @@
 (function () {
   const api = window.ssaFetch?.json;
   const list = document.getElementById('initiativesList');
-  const asked = document.getElementById('askedList');
   const reviewModal = document.getElementById('initiativeReviewModal');
   const reviewForm = document.getElementById('initiativeReviewForm');
   if (!api || !list) return;
@@ -104,30 +103,6 @@
     }
   }
 
-  async function loadAsked() {
-    if (!asked) return;
-    try {
-      const data = await api('/api/suggestions/answered');
-      const items = data.items || [];
-      if (!items.length) {
-        asked.innerHTML = '<p class="home-album-empty">When the board answers a suggested idea, it will appear here.</p>';
-        return;
-      }
-      asked.innerHTML = `<div class="asked-grid">${items.map((item) => `
-        <article class="asked-card">
-          <span class="eyebrow">You asked</span>
-          <h3>${esc(item.name)}</h3>
-          <p class="asked-q">${esc(item.description)}</p>
-          <span class="eyebrow">We listened</span>
-          ${item.initiativeId
-            ? `<p class="asked-a">Answered with initiative: <a href="#initiative-${esc(item.initiativeId)}">${esc(item.initiativeTitle || 'View initiative')}</a></p>`
-            : `<p class="asked-a">${esc(item.answer)}</p>`}
-        </article>`).join('')}</div>`;
-    } catch (_) {
-      asked.innerHTML = '<p class="home-album-empty">Answers could not load right now.</p>';
-    }
-  }
-
   list.addEventListener('click', (event) => {
     const btn = event.target.closest('[data-review-initiative]');
     if (!btn) return;
@@ -166,5 +141,4 @@
   });
 
   loadInitiatives();
-  loadAsked();
 })();
